@@ -1,0 +1,328 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+h1 {
+  color: #e6c780;                 /* soft premium white */
+  text-align: center;
+  margin-top: 20px;
+
+  font-size: 3rem;              /* halka bada text */
+  font-weight: 600;               /* premium thickness */
+  letter-spacing: 1px;            /* classy spacing */
+
+  transition: 
+    color 0.3s ease,
+    transform 0.3s ease,
+    text-shadow 0.3s ease;
+}
+
+h1:hover {
+  color: #9eaeda;                 /* premium bluish tone */
+  transform: scale(1.05);         /* halka zoom → clear hover feel */
+  text-shadow: 
+    0 4px 15px rgba(158, 174, 218, 0.5); /* glow effect */
+  cursor: pointer;
+}
+
+body {
+  background: lab(42.29% 5.76 11.02);
+}
+
+/* ================= NOTES GRID ================= */
+.wrapper {
+  margin: 50px;
+  padding: 20px;
+  border-radius: 12px;
+
+  display: grid;
+  gap: 25px;
+  grid-template-columns: repeat(auto-fill, 265px);
+}
+
+.wrapper li {
+  height: 250px;
+  list-style: none;
+  border-radius: 5px;
+  padding: 15px 20px 20px;
+  background: #f2f0f0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ================= ADD BOX ================= */
+.add-box,
+.icon,
+.bottom-content,
+.popup,
+header,
+.settings .menu li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.add-box {
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.add-box .icon {
+  height: 78px;
+  width: 78px;
+  color: #626CD6;
+  font-size: 40px;
+  border-radius: 50%;
+  justify-content: center;
+  border: 2px dashed #626CD6;
+}
+
+.add-box p {
+  color: #626CD6;
+  font-weight: 500;
+  margin-top: 20px;
+}
+
+/* ================= NOTE CARD ================= */
+.note {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.note .details {
+  max-height: 165px;
+  overflow-y: auto;
+}
+
+.note p {
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.note span {
+  display: block;
+  color: #575757;
+  font-size: 16px;
+  margin-top: 5px;
+}
+
+/* ================= BOTTOM ================= */
+.note .bottom-content {
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.bottom-content span {
+  color: #6D6D6D;
+  font-size: 14px;
+}
+
+.bottom-content .settings {
+  position: relative;
+}
+
+.bottom-content .settings i {
+  color: #6D6D6D;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+/* ================= MENU ================= */
+.settings .menu {
+  z-index: 1;
+  bottom: 0;
+  right: -5px;
+  padding: 5px 0;
+  background: #fff;
+  position: absolute;
+  border-radius: 4px;
+  transform: scale(0);
+  transform-origin: bottom right;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.settings.show .menu {
+  transform: scale(1);
+}
+
+.settings .menu li {
+  height: 25px;
+  font-size: 16px;
+  padding: 17px 15px;
+  cursor: pointer;
+  justify-content: flex-start;
+}
+
+.menu li:hover {
+  background: #f5f5f5;
+}
+
+/* ================= POPUP ================= */
+.popup-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.popup-box.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  max-width: 400px;
+  transform: translate(-50%, -50%);
+}
+
+.popup .content {
+  border-radius: 5px;
+  background: #fff;
+  width: calc(100% - 15px);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 660px) {
+  .wrapper {
+    margin: 15px;
+    gap: 15px;
+    grid-template-columns: repeat(auto-fill, 100%);
+  }
+}
+/* ================= ADD NOTE POPUP FIX ================= */
+
+.popup-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.popup-box .popup {
+  width: 100%;
+  max-width: 420px;
+  background: #fff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: popupScale 0.25s ease;
+}
+
+@keyframes popupScale {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popup .content {
+  padding: 20px 25px 25px;
+}
+
+/* ---------- HEADER ---------- */
+.popup header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 12px;
+}
+
+.popup header p {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.popup header i {
+  font-size: 22px;
+  color: #888;
+  cursor: pointer;
+}
+
+.popup header i:hover {
+  color: #000;
+}
+
+/* ---------- FORM ---------- */
+.popup form {
+  margin-top: 20px;
+}
+
+.popup .row {
+  margin-bottom: 18px;
+}
+
+.popup .row label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.popup .row input,
+.popup .row textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  outline: none;
+}
+
+.popup .row input:focus,
+.popup .row textarea:focus {
+  border-color: #626CD6;
+  box-shadow: 0 0 0 2px rgba(98, 108, 214, 0.15);
+}
+
+.popup .row textarea {
+  height: 120px;
+  resize: none;
+}
+
+/* ---------- BUTTON ---------- */
+.popup form button {
+  width: 100%;
+  height: 45px;
+  background: #626CD6;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.popup form button:hover {
+  background: #4e57c9;
+}
+
